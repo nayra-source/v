@@ -1,72 +1,60 @@
-# Viral Video Clipper (VVC) — Download Site
+# Viral Video Clipper (VVC)
 
-Official single-product download website for **Viral Video Clipper (VVC)**, built with Next.js 15 (App Router), TypeScript, Tailwind CSS v4, Radix Dialog (`Sheet`), Lucide icons, and Framer Motion.
+Turn your long videos into short, ready-to-share viral clips right on your computer.
 
-## Direct Downloads (v1.3.1)
+---
 
-| Platform | Architecture | Size | Download |
-| :--- | :--- | :--- | :--- |
-| **macOS** | Apple Silicon (`arm64`) | 547.6 MB | [vvc-1.3.1-macos-arm64.dmg](https://github.com/nayra-source/v/releases/download/v1.3.1/vvc-1.3.1-macos-arm64.dmg) |
-| **Windows** | 64-bit (`x64`) | 574.6 MB | [vvc-1.3.1-windows-x64.exe](https://github.com/nayra-source/v/releases/download/v1.3.1/vvc-1.3.1-windows-x64.exe) |
+## ⬇ Download (v1.3.1)
 
-### SHA-256 Checksums
+| Your computer | File size | Download link |
+| :--- | :--- | :--- |
+| Windows (64-bit) | 574.6 MB | [Download for Windows (.exe)](https://github.com/nayra-source/v/releases/download/v1.3.1/vvc-1.3.1-windows-x64.exe) |
+| Mac (Apple Silicon: M1, M2, M3, M4 and newer) | 547.6 MB | [Download for Mac (.dmg)](https://github.com/nayra-source/v/releases/download/v1.3.1/vvc-1.3.1-macos-arm64.dmg) |
 
-- `vvc-1.3.1-macos-arm64.dmg`: `ae63072a798eb76a7fbee4b29696907eff8dad3f41383e284768a2631ca93377`
-- `vvc-1.3.1-windows-x64.exe`: `3fe2ed66479148b06ae0b4867f115b256d6f72bd2b928a6dbf17d3c7902c567e`
+Not sure which one? Windows PC = Windows file. MacBook, iMac or Mac mini bought after late 2020 = Mac file.
 
-## Local Development
+> **Note:** The Mac version does not work on older Intel Macs.
 
-```bash
-pnpm install
-pnpm dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000).
+## Install on Windows
 
-## Build & Production
+![Windows install guide](assets/guide/windows-guide.png)
 
-```bash
-pnpm lint
-pnpm build
-pnpm start
-```
+1. Download the `.exe` file and double-click it.
+2. If you see "Windows protected your PC", don't worry. Click **More info**.
+3. Click **Run anyway**.
+4. Follow the setup screens and finish the installation.
+5. Open VVC from the Start menu.
 
-## Deploy to GitHub + Vercel (Large Binaries Workflow)
+---
 
-Because `vvc-1.3.1-macos-arm64.dmg` (547.6 MB) and `vvc-1.3.1-windows-x64.exe` (574.6 MB) exceed GitHub's 100 MB Git blob limit and Vercel's deployment bundle limits, `releases/` is excluded from Git via `.gitignore` and the installers are hosted on **GitHub Releases** (`externalUrl` in `src/config/releases.ts`).
+## Install on Mac
 
-### 1. Push website code to GitHub
+![Mac install guide](assets/guide/macos-guide.png)
 
-```bash
-git init
-git add .
-git commit -m "feat(release): publish v1.3.1 binaries"
-git branch -M main
-git remote add origin https://github.com/nayra-source/v.git
-git push -u origin main
-```
+1. Download the `.dmg` file and double-click it.
+2. Drag **Viral Video Clipper** into the **Applications** folder.
+3. Open the app from **Applications**. A warning appears saying it could not be verified. Click **Done**.
+4. Open **System Settings > Privacy & Security**, scroll down to the **Security** section and click **Open Anyway**.
+5. Enter your Mac password, then click **Open**.
+6. From now on, it opens normally like any other app.
 
-### 2. Upload the binaries to GitHub Releases
+---
 
-```bash
-gh release create v1.3.1 \
-  releases/v1.3.1/vvc-1.3.1-macos-arm64.dmg \
-  releases/v1.3.1/vvc-1.3.1-windows-x64.exe \
-  --repo nayra-source/v \
-  --title "Viral Video Clipper v1.3.1" \
-  --notes "Official v1.3.1 desktop installers for macOS (arm64) and Windows (x64)."
-```
+## 🛡️ Why do I see this warning?
 
-### 3. Deploy on Vercel
+Viral Video Clipper is a new app and is not yet registered with Microsoft and Apple. Because of that, your computer shows a safety check the first time you open it. This warning is completely normal for new apps. To stay safe, always download VVC only from this page or the official GitHub Releases link.
 
-1. Import `nayra-source/v` at [vercel.com/new](https://vercel.com/new).
-2. Keep the default Next.js settings (`pnpm build`) and click **Deploy**.
-3. Optional: set `NEXT_PUBLIC_SITE_URL` to your production domain for `sitemap.xml` and `robots.txt`.
+---
 
-## Checksums Helper
+## ❓ Need help?
 
-To recompute SHA-256 checksums for local files in `releases/v1.3.1/`:
+- **The download is slow or stopped:** The installer is a large file (about 550 MB), so please use a stable internet connection and wait for it to finish.
+- **I don't see "Run anyway" on Windows:** Make sure you clicked **More info** on the warning screen first.
+- **I don't see "Open Anyway" on Mac:** Open the app from **Applications** once first, click **Done** on the warning, and then check **System Settings > Privacy & Security** again.
+- **Where do I get support?** <!-- TODO: add support email/link -->
 
-```bash
-pnpm checksums
-```
+---
+
+Developers: see [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
